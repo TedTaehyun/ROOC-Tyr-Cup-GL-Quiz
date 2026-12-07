@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>티르 컵 퀴즈 해답서 - 프론2 묘묘길드</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #12151c;
+    color: #f1f5f9;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 12px 12px 48px 12px;
+  }
+  .kakao-tip {
+    display: none;
+    background: #3a2e08;
+    border: 1px solid #eab308;
+    color: #fef08a;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header-card {
+    background: linear-gradient(135deg, #1e2433 0%, #171c28 100%);
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .guild-badge {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.16);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .tool-btns {
+    display: flex;
+    gap: 6px;
+  }
+  .btn-mini {
+    background: #263042;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-mini:active { background: #334155; }
+  h1 {
+    margin: 2px 0 4px 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fde68a;
+    letter-spacing: -0.3px;
+  }
+  .sub-desc {
+    margin: 0;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  .search-box {
+    background: #1a202c;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .input-grid {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .input-wrap {
+    position: relative;
+    flex: 1;
+  }
+  .kw-input {
+    width: 100%;
+    height: 42px;
+    background: #0f131a;
+    border: 1.5px solid #475569;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 16px;
+    padding: 0 30px 0 11px;
+    outline: none;
+  }
+  .kw-input:focus {
+    border-color: #f59e0b;
+  }
+  .clear-x {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #334155;
+    color: #cbd5e1;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: center;
+    padding: 0;
+    cursor: pointer;
+    display: none;
+  }
+  .ctrl-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .logic-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .logic-btn {
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background: #0f131a;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .logic-btn.active {
+    background: #f59e0b;
+    color: #111827;
+    border-color: #f59e0b;
+  }
+  .reset-btn {
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background: #263042;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .stats-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fcd34d;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .cat-section {
+    background: #1a202c;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .cat-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 8px;
+  }
+  .cat-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cat-btn {
+    background: #0f131a;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cat-btn.active {
+    background: #f59e0b;
+    color: #111827;
+    border-color: #f59e0b;
+    font-weight: 800;
+  }
+  .global-hint {
+    display: none;
+    background: #1e293b;
+    border: 1px solid #38bdf8;
+    color: #bae6fd;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 13px;
+  }
+  .global-hint button {
+    margin-top: 8px;
+    background: #0284c7;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .add-panel {
+    display: none;
+    background: #1a202c;
+    border: 1px solid #475569;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .add-panel h3 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: #fde68a;
+  }
+  .add-row {
+    margin-bottom: 8px;
+  }
+  .add-row select, .add-row input, .add-row textarea {
+    width: 100%;
+    background: #0f131a;
+    color: #f1f5f9;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 16px;
+  }
+  .add-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .btn-primary {
+    background: #f59e0b;
+    color: #111827;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .result-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #94a3b8;
+    margin: 4px 2px 8px 2px;
+  }
+  .card {
+    background: #1a202c;
+    border: 1px solid #2d3748;
+    border-radius: 13px;
+    padding: 12px;
+    margin-bottom: 9px;
+  }
+  .card.gichul {
+    border-left: 4px solid #10b981;
+  }
+  .card.manual {
+    border-left: 4px solid #3b82f6;
+  }
+  .card.rule {
+    border-left: 4px solid #f59e0b;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .badges {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .cat-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.14);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .type-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .type-gichul { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+  .type-manual { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+  .type-rule   { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+  .copy-btn {
+    background: #263042;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .copy-btn:active { background: #334155; }
+  .q-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 8px;
+    word-break: keep-all;
+  }
+  .ans-box {
+    background: rgba(16, 185, 129, 0.13);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    border-radius: 9px;
+    padding: 8px 10px;
+  }
+  .card.manual .ans-box {
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.4);
+  }
+  .card.rule .ans-box {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.4);
+  }
+  .ans-main {
+    font-size: 15px;
+    font-weight: 800;
+    color: #6ee7b7;
+  }
+  .card.manual .ans-main { color: #93c5fd; }
+  .card.rule .ans-main   { color: #fde68a; }
+  .opts-sub {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #94a3b8;
+    word-break: keep-all;
+  }
+  mark {
+    background: #fde047;
+    color: #111827;
+    padding: 0 2px;
+    border-radius: 3px;
+    font-weight: 800;
+  }
+  .empty-box {
+    text-align: center;
+    padding: 28px 14px;
+    background: #1a202c;
+    border: 1px dashed #475569;
+    border-radius: 12px;
+    color: #94a3b8;
+    font-size: 14px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #10b981;
+    color: #06281e;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    display: none;
+    z-index: 9999;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="kakaoTip" class="kakao-tip">
+    💡 <b>카카오톡 인앱 브라우저 안내:</b> 우측 하단(또는 상단) <b>⋮ / 공유</b> 버튼을 눌러 <b>다른 브라우저(크롬·Safari)</b>로 열면 더 쾌적하게 복사·검색할 수 있습니다.
+  </div>
+
+  <div class="header-card">
+    <div class="top-row">
+      <span class="guild-badge">ROOC · 프론2 묘묘길드</span>
+      <div class="tool-btns">
+        <button type="button" class="btn-mini" onclick="copyShareGuide()">📤 카톡 안내 복사</button>
+        <button type="button" class="btn-mini" onclick="toggleAddPanel()">+ 추가/백업</button>
+      </div>
+    </div>
+    <h1>티르 컵 &amp; 길드 리그 퀴즈 해답서</h1>
+    <p class="sub-desc">듀얼 키워드 · 띄어쓰기 무시 · 동의어 자동 매칭 (기출 우선 정렬)</p>
+  </div>
+
+  <div id="addPanel" class="add-panel">
+    <h3>새 기출 문제 추가 및 데이터 백업</h3>
+    <div class="add-row">
+      <select id="newCat">
+        <option value="티르 컵 / 길드 리그">티르 컵 / 길드 리그</option>
+        <option value="별빛의 전쟁">별빛의 전쟁</option>
+        <option value="분쟁의 땅">분쟁의 땅</option>
+        <option value="AFV 폭동">AFV 폭동</option>
+        <option value="신들의 절망">신들의 절망</option>
+      </select>
+    </div>
+    <div class="add-row">
+      <select id="newType">
+        <option value="기출">기출 (퀴즈 문제)</option>
+        <option value="설명">설명 (전장 가이드)</option>
+        <option value="규정">규정 (대회 규칙)</option>
+      </select>
+    </div>
+    <div class="add-row">
+      <input type="text" id="newQ" placeholder="문제 질문을 입력하세요">
+    </div>
+    <div class="add-row">
+      <input type="text" id="newA" placeholder="정답을 입력하세요 (예: C 강화 버프)">
+    </div>
+    <div class="add-row">
+      <input type="text" id="newOpts" placeholder="4지선다 보기 또는 부가 설명 (선택)">
+    </div>
+    <div class="add-actions">
+      <button type="button" class="btn-primary" onclick="addCustomItem()">저장하기</button>
+      <button type="button" class="btn-mini" onclick="exportJson()">JSON 백업</button>
+      <button type="button" class="btn-mini" onclick="triggerImport()">JSON 불러오기</button>
+      <button type="button" class="btn-mini" onclick="toggleAddPanel()">닫기</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJson(this)">
+    </div>
+  </div>
+
+  <div class="search-box">
+    <div class="input-grid">
+      <div class="input-wrap">
+        <input type="text" id="kw1" class="kw-input" placeholder="키워드 1 (예: 크리스탈)" autocomplete="off">
+        <button type="button" id="clr1" class="clear-x" onclick="clearInput(1)">×</button>
+      </div>
+      <div class="input-wrap">
+        <input type="text" id="kw2" class="kw-input" placeholder="키워드 2 (예: 3초)" autocomplete="off">
+        <button type="button" id="clr2" class="clear-x" onclick="clearInput(2)">×</button>
+      </div>
+    </div>
+    <div class="ctrl-row">
+      <div class="logic-group">
+        <button type="button" id="btnAnd" class="logic-btn active" onclick="setLogic('AND')">AND (모두 포함)</button>
+        <button type="button" id="btnOr" class="logic-btn" onclick="setLogic('OR')">OR (둘 중 하나)</button>
+        <button type="button" class="reset-btn" onclick="resetAll()">초기화</button>
+      </div>
+      <span id="totalBadge" class="stats-pill">전체 99건 (기출 65건)</span>
+    </div>
+  </div>
+
+  <div class="cat-section">
+    <div class="cat-label">1단계 콘텐츠 분류</div>
+    <div id="categoryBox" class="cat-grid">
+      <button type="button" class="cat-btn active" data-cat="전체" onclick="selectCat('전체')">전체 (99)</button>
+      <button type="button" class="cat-btn" data-cat="티르 컵 / 길드 리그" onclick="selectCat('티르 컵 / 길드 리그')">티르 컵 / 길드 리그</button>
+      <button type="button" class="cat-btn" data-cat="별빛의 전쟁" onclick="selectCat('별빛의 전쟁')">별빛의 전쟁</button>
+      <button type="button" class="cat-btn" data-cat="분쟁의 땅" onclick="selectCat('분쟁의 땅')">분쟁의 땅</button>
+      <button type="button" class="cat-btn" data-cat="AFV 폭동" onclick="selectCat('AFV 폭동')">AFV 폭동</button>
+      <button type="button" class="cat-btn" data-cat="신들의 절망" onclick="selectCat('신들의 절망')">신들의 절망</button>
+    </div>
+  </div>
+
+  <div id="globalHint" class="global-hint">
+    <div id="globalHintText"></div>
+    <button type="button" onclick="selectCat('전체')">전체 카테고리로 전환하여 보기</button>
+  </div>
+
+  <div class="result-info">
+    <span id="resultCount">검색 결과: 99건</span>
+    <span>기출 → 설명 → 규정 순 정렬</span>
+  </div>
+
+  <div id="listContainer"></div>
+</div>
+
+<div id="toast" class="toast">복사되었습니다!</div>
+
+<script>
+var DEFAULT_DATA = [
+  {
+    "id": "q01",
+    "cat": "별빛의 전쟁",
+    "type": "기출",
+    "q": "별빛의 전쟁에서 서브 전장의 사기가 일정 단계에 도달하면 어떻게 되나요?",
+    "a": "C 메인 전장에 강화 버프를 제공합니다",
+    "opts": "A 보스 재등장 / B 부활 횟수 증가 / C 메인 전장에 강화 버프를 제공합니다 / D 즉시 승리"
+  },
+  {
+    "id": "q02",
+    "cat": "신들의 절망",
+    "type": "기출",
+    "q": "신들의 절망에서 헤임달의 사자는 다음 중 어떤 스킬을 사용할 수 있나요?",
+    "a": "C 섬광 질주",
+    "opts": "A 석비 잠금 / B 펜리르 변신 / C 섬광 질주 / D 수정 점령"
+  },
+  {
+    "id": "q03",
+    "cat": "분쟁의 땅",
+    "type": "기출",
+    "q": "분쟁의 땅에서 크리스탈 필러를 점령하면 어떻게 되나요?",
+    "a": "C 지속적으로 포인트를 생성",
+    "opts": "A HP 회복 / B 즉시 사라짐 / C 지속적으로 포인트를 생성 / D 방어탑으로 변함"
+  },
+  {
+    "id": "q04",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "티르 컵 Global 토너먼트에는 몇 가지 경기 모드가 있나요?",
+    "a": "B 3가지",
+    "opts": "A 2종 / B 3가지 / C 5종 / D 4종"
+  },
+  {
+    "id": "q05",
+    "cat": "별빛의 전쟁",
+    "type": "기출",
+    "q": "별빛의 전쟁에서 지휘관 스킬은 주로 어떤 방식으로 획득하나요?",
+    "a": "D 서브 전장에서 MVP 몬스터 처치",
+    "opts": "A 비석 점령 / B 일반 몬스터 처치 / C 메인 전장 플레이어 처치 / D 서브 전장에서 MVP 몬스터 처치"
+  },
+  {
+    "id": "q06",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "티르컵 첫 번째 경기 전장은 어디인가요?",
+    "a": "별빛의 전쟁",
+    "opts": "진행 순서: 1경기 별빛의 전쟁 → 2경기 분쟁의 땅 → 3경기 신들의 절망"
+  },
+  {
+    "id": "q07",
+    "cat": "신들의 절망",
+    "type": "기출",
+    "q": "신들의 절망에서 전공 스킬을 사용할 때마다 길드 전공이 얼마나 소모되나요?",
+    "a": "B 30점",
+    "opts": "A 20점 / B 30점 / C 50점 / D 10점"
+  },
+  {
+    "id": "q08",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "티르 컵 Global 토너먼트에서 한쪽이 먼저 두 경기를 이겨도 세 번째 경기가 진행되나요?",
+    "a": "C 그럴 수 없음",
+    "opts": "A 결승전에서만 진행됩니다 / B 네, 반드시 세 경기를 모두 치러야 합니다 / C 그럴 수 없음 / D 네, 세 번째 경기에서 우승팀이 결정됩니다"
+  },
+  {
+    "id": "q09",
+    "cat": "분쟁의 땅",
+    "type": "기출",
+    "q": "분쟁의 땅에서 어느 등급의 크리스탈 필러가 가장 가치 있나요?",
+    "a": "D S",
+    "opts": "A 3종 동일 / B A급 / C B급 / D S"
+  },
+  {
+    "id": "q10",
+    "cat": "분쟁의 땅",
+    "type": "기출",
+    "q": "분쟁의 땅 메인 전장의 핵심 목표는 무엇인가요?",
+    "a": "C 크리스탈 필러의 봉인을 해제한 뒤 점령해 포인트 쟁탈",
+    "opts": "A 석비를 점령해 HP 감소 / B 전차를 호송해 타워 파괴 / C 크리스탈 필러의 봉인을 해제한 뒤 점령해 포인트 쟁탈 / D 채집한 엠블럼 제출"
+  },
+  {
+    "id": "q11",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "길드 리그에서 각 티어의 경기가 끝나면 하위 몇 위까지 강등되나요?",
+    "a": "C 최하위",
+    "opts": "A 뒤에서 두 번째 / B 뒤에서 세 번째 / C 최하위 / D 뒤에서 네 번째"
+  },
+  {
+    "id": "q12",
+    "cat": "분쟁의 땅",
+    "type": "기출",
+    "q": "분쟁의 땅에서 크리스탈 필러를 점령하면 3초마다 포인트가 생성되나요?",
+    "a": "C 네.",
+    "opts": "A 아니요, 10초마다 / B 아니요, 한 번만 생성됩니다 / C 네. / D 아니요, 30초마다"
+  },
+  {
+    "id": "q13",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "길드 리그에서 모든 길드원이 입장할 수 있는 전장은 어디인가요?",
+    "a": "C 두 전장 모두 불가",
+    "opts": "A 서브 전장 / B 길드 관리만 가능 / C 두 전장 모두 불가 / D 메인 전장"
+  },
+  {
+    "id": "q14",
+    "cat": "신들의 절망",
+    "type": "기출",
+    "q": "신들의 절망에서 어떤 대상을 처치하면 카를 호각이 떨어지나요?",
+    "a": "C 다크 발키리",
+    "opts": "A 언데드 / B 원소 영주 / C 다크 발키리 / D 펜리르"
+  },
+  {
+    "id": "q15",
+    "cat": "분쟁의 땅",
+    "type": "기출",
+    "q": "분쟁의 땅에서 \"피에스타 템포\"가 시작되면 크리스탈 필러의 포인트는 어떻게 되나요?",
+    "a": "C 2배",
+    "opts": "A 3배로 증가 / B 변하지 않음 / C 2배 / D 절반으로 감소"
+  },
+  {
+    "id": "q16",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "티르 컵 Global의 참가 단위는 무엇인가요?",
+    "a": "B 길드",
+    "opts": "A 개인 / B 길드 / C 5인 파티 / D 서버"
+  },
+  {
+    "id": "q17",
+    "cat": "신들의 절망",
+    "type": "기출",
+    "q": "신들의 절망에서 펜리르로 변신하면 효과가 얼마나 지속되나요?",
+    "a": "B 1분",
+    "opts": "A 2분 / B 1분 / C 3분 / D 5분"
+  },
+  {
+    "id": "q18",
+    "cat": "별빛의 전쟁",
+    "type": "기출",
+    "q": "별빛의 전쟁 메인 전장에는 무엇이 등장하나요?",
+    "a": "D 몬스터",
+    "opts": "A 호각 / B 크리스탈 필러 / C 전차 / D 몬스터"
+  },
+  {
+    "id": "q19",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "길드 리그의 각 라운드는 언제 진행되나요?",
+    "a": "A 19:55-20:20",
+    "opts": "A 19:55-20:20 / B 20:20-20:45 / C 19:30-19:55 / D 20:55-21:20"
+  },
+  {
+    "id": "q20",
+    "cat": "신들의 절망",
+    "type": "기출",
+    "q": "신들의 절망에서 \"급속 행군\"의 주요 효과는 무엇인가요?",
+    "a": "A 모든 길드원의 이동 속도 증가",
+    "opts": "A 모든 길드원의 이동 속도 증가 / B 모든 길드원의 방어력 증가 / C 모든 길드원의 공격력 증가 / D 모든 길드원의 HP 회복"
+  },
+  {
+    "id": "q21",
+    "cat": "별빛의 전쟁",
+    "type": "기출",
+    "q": "별빛의 전쟁에서 메인 전장의 소형 몬스터는 언제 등장하나요?",
+    "a": "C 10분 및 15분",
+    "opts": "A 8분 및 13분 / B 5분 및 8분 / C 10분 및 15분 / D 12분 및 18분"
+  },
+  {
+    "id": "q22",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "길드 리그의 메인 전장에는 정예 길드원만 입장할 수 있나요?",
+    "a": "D 네.",
+    "opts": "A 길드 관리자만 입장 가능 / B 길드장만 입장 가능 / C 아니요, 모든 길드원 입장 가능 / D 네."
+  },
+  {
+    "id": "q23",
+    "cat": "분쟁의 땅",
+    "type": "기출",
+    "q": "분쟁의 땅에서 서브 전장의 사기가 어느 단계에 도달하면 메인 전장에 버프가 제공되나요?",
+    "a": "D 1000, 2000, 3000",
+    "opts": "A 3000, 6000, 9000 / B 3000, 5000, 8000 / C 2000, 4000, 6000 / D 1000, 2000, 3000"
+  },
+  {
+    "id": "q24",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "길드 리그에서 각 티어의 경기가 끝나면 상위 몇 위까지 승급하나요?",
+    "a": "C 1위",
+    "opts": "A 2위 / B 3위 / C 1위 / D 4위"
+  },
+  {
+    "id": "q25",
+    "cat": "분쟁의 땅",
+    "type": "기출",
+    "q": "분쟁의 땅 메인 전장에서 적군 플레이어를 1명 처치하면 몇 포인트를 얻을 수 있나요?",
+    "a": "A 1점",
+    "opts": "A 1점 / B 10점 / C 5점 / D 20점"
+  },
+  {
+    "id": "q26",
+    "cat": "별빛의 전쟁",
+    "type": "기출",
+    "q": "별빛의 전쟁에서 하티와 이프리트를 처치하면 각각 어떤 스킬을 얻나요?",
+    "a": "B 하티 얼음, 이프리트 화염",
+    "opts": "A 하티 화염, 이프리트 얼음 / B 하티 얼음, 이프리트 화염 / C 하티 빙결, 이프리트 암흑 / D 하티 암흑, 이프리트 화염"
+  },
+  {
+    "id": "q27",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "티르 컵 Global 토너먼트의 첫 라운드는 무엇인가요?",
+    "a": "A 32강",
+    "opts": "A 32강 / B 16강 / C 8강 / D 준결승"
+  },
+  {
+    "id": "q28",
+    "cat": "신들의 절망",
+    "type": "기출",
+    "q": "다음 중 신들의 절망에 등장하지 않는 몬스터는 무엇인가요?",
+    "a": "A 포링",
+    "opts": "A 포링 / B 원소 영주 / C 지옥의 나이트메어 / D 파라오"
+  },
+  {
+    "id": "q29",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "길드 리그 개인 보상 수령 조건은 무엇인가요?",
+    "a": "D 개인 포인트 5점 달성 또는 5분 체류",
+    "opts": "A 개인 포인트 20점 달성 또는 5분 체류 / B 개인 포인트 10점 달성 또는 3분 체류 / C 개인 포인트 5점 달성 또는 10분 체류 / D 개인 포인트 5점 달성 또는 5분 체류"
+  },
+  {
+    "id": "q30",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "길드 리그에서 길드 경매가 열리는 조건은 무엇인가요?",
+    "a": "B 길드원 20명 점수 5점 달성",
+    "opts": "A 길드원 30명 점수 5점 달성 / B 길드원 20명 점수 5점 달성 / C 길드원 10명 점수 5점 달성 / D 길드원 40명 점수 5점 달성"
+  },
+  {
+    "id": "q31",
+    "cat": "분쟁의 땅",
+    "type": "기출",
+    "q": "분쟁의 땅에서 서브 전장의 사기가 일정 단계에 도달하면 메인 전장에 무엇이 제공되나요?",
+    "a": "C 강화 버프",
+    "opts": "A 추가 시간 / B 추가 수정 / C 강화 버프 / D 즉시 승리"
+  },
+  {
+    "id": "q32",
+    "cat": "분쟁의 땅",
+    "type": "기출",
+    "q": "분쟁의 땅 서브 전장에서 막타로 S급 크리스탈 필러의 봉인을 해제하면 메인 전장에는 무엇이 제공되나요?",
+    "a": "A 지휘관 스킬",
+    "opts": "A 지휘관 스킬 / B 추가 포인트 / C 부활 횟수 / D 즉시 승리"
+  },
+  {
+    "id": "q33",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "길드 리그에서 개인 포인트의 주요 역할은 무엇인가요?",
+    "a": "B 개인 랭킹 표시용으로, 승패를 직접 결정하지 않습니다",
+    "opts": "A 승패를 직접 결정 / B 개인 랭킹 표시용으로, 승패를 직접 결정하지 않습니다 / C 티어 승급 및 강등 결정 / D 경매 가격 결정"
+  },
+  {
+    "id": "q34",
+    "cat": "신들의 절망",
+    "type": "기출",
+    "q": "신들의 절망에서 카를의 보좌는 총 몇 개가 오염되나요?",
+    "a": "B 6개",
+    "opts": "A 5개 / B 6개 / C 3개 / D 4개"
+  },
+  {
+    "id": "q35",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "길드 리그 경기는 매주 무슨 요일에 열리나요?",
+    "a": "D 화요일, 목요일",
+    "opts": "A 월요일, 수요일, 금요일 / B 수요일, 금요일, 토요일 / C 화요일, 목요일, 토요일 / D 화요일, 목요일"
+  },
+  {
+    "id": "q36",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "티르 컵 Global 토너먼트는 두 경기만 치르고 끝날 수도 있나요?",
+    "a": "B 가능함",
+    "opts": "A 불가능하며, 3판을 모두 진행해야 합니다 / B 가능함 / C 준결승만 가능합니다 / D 결승전만 가능합니다"
+  },
+  {
+    "id": "q37",
+    "cat": "별빛의 전쟁",
+    "type": "기출",
+    "q": "별빛의 전쟁 메인 전장에 입장할 수 있는 정예 길드원은 최대 몇 명인가요?",
+    "a": "D 40명",
+    "opts": "A 30명 / B 50명 / C 20명 / D 40명"
+  },
+  {
+    "id": "q38",
+    "cat": "별빛의 전쟁",
+    "type": "기출",
+    "q": "별빛의 전쟁에서 서브 전장의 채집물을 모으면 무엇을 얻을 수 있나요?",
+    "a": "A 개인 포인트 및 사기",
+    "opts": "A 개인 포인트 및 사기 / B 경험치 / C 길드 포인트와 골드 코인 / D 장비"
+  },
+  {
+    "id": "q39",
+    "cat": "신들의 절망",
+    "type": "기출",
+    "q": "신들의 절망에서 카를의 보좌를 활성화하면 어떤 효과가 있나요?",
+    "a": "A 신력의 반사 면역",
+    "opts": "A 신력의 반사 면역 / B 길드 포인트 회복 / C 펜리르 소환 / D 즉시 승리"
+  },
+  {
+    "id": "q40",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "티르 컵 Global 대회는 총 몇 개의 단계로 나뉘어 진행되나요?",
+    "a": "3단계 (포인트전 → 참가 신청 → 토너먼트)",
+    "opts": "포인트전, 참가 신청, 토너먼트 총 3단계 구성"
+  },
+  {
+    "id": "q41",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "티르 컵 Global 토너먼트(32강~결승)는 어떤 방식으로 진행되나요?",
+    "a": "3전 2선승제 (BO3)",
+    "opts": "1경기 별빛의 전쟁 / 2경기 분쟁의 땅 / 3경기 신들의 절망"
+  },
+  {
+    "id": "q42",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "길드 리그에서 전장 입장 인원 제한은 어떻게 되나요?",
+    "a": "메인 전장 최대 40명 / 서브 전장 최대 40명",
+    "opts": "정예 길드원만 입장 가능하며 전장당 최대 40명 제한"
+  },
+  {
+    "id": "q43",
+    "cat": "별빛의 전쟁",
+    "type": "기출",
+    "q": "별빛의 전쟁의 승리 조건은 무엇인가요?",
+    "a": "적군 기지(수정) 파괴 또는 경기 종료 시 더 많은 HP 보유",
+    "opts": "적 크리스탈 파괴 시 즉시 승리, 시간 종료 시 잔여 HP 비교"
+  },
+  {
+    "id": "q44",
+    "cat": "별빛의 전쟁",
+    "type": "기출",
+    "q": "별빛의 전쟁 메인 전장에서 MVP 보스를 처치하면 어떻게 되나요?",
+    "a": "처치한 진영이 보스의 지원을 받아 적 방어탑과 수정을 공격",
+    "opts": "마지막 타격(막타)을 입힌 진영에 합류하여 적 진영 공격"
+  },
+  {
+    "id": "q45",
+    "cat": "별빛의 전쟁",
+    "type": "기출",
+    "q": "별빛의 전쟁에서 서브 전장 사기 마일스톤 단계는 몇 점인가요?",
+    "a": "1000 / 2000 / 3000점",
+    "opts": "단계별 사기 도달 시 메인 전장에 강화 버프 부여"
+  },
+  {
+    "id": "q46",
+    "cat": "별빛의 전쟁",
+    "type": "기출",
+    "q": "별빛의 전쟁에서 지휘관 스킬을 사용할 수 있는 권한은 누구에게 있나요?",
+    "a": "길드장 및 부길드장(지휘 권한 보유자)",
+    "opts": "메인 전장 지휘 패널을 통해 전략 스킬 발동"
+  },
+  {
+    "id": "q47",
+    "cat": "분쟁의 땅",
+    "type": "기출",
+    "q": "분쟁의 땅에서 '피에스타 템포'는 경기 종료 몇 분 전에 시작되나요?",
+    "a": "남은 시간 5분 (경기 시작 15분 경과 시)",
+    "opts": "피에스타 템포 발동 시 크리스탈 필러 포인트 생산량 2배 증가"
+  },
+  {
+    "id": "q48",
+    "cat": "분쟁의 땅",
+    "type": "기출",
+    "q": "분쟁의 땅 메인 전장에서 크리스탈 필러는 총 몇 등급으로 나뉘나요?",
+    "a": "3종류 (S급, A급, B급)",
+    "opts": "S급 크리스탈 필러가 가장 높은 포인트 효율 보유"
+  },
+  {
+    "id": "q49",
+    "cat": "분쟁의 땅",
+    "type": "기출",
+    "q": "분쟁의 땅 메인 전장에서 목표 포인트에 먼저 도달하거나 시간이 종료되면 어떻게 승패가 결정되나요?",
+    "a": "목표 포인트 선점 시 즉시 승리, 시간 종료 시 누적 포인트가 높은 길드 승리",
+    "opts": "크리스탈 필러 점령 및 적 처치로 포인트 누적"
+  },
+  {
+    "id": "q50",
+    "cat": "분쟁의 땅",
+    "type": "기출",
+    "q": "분쟁의 땅 서브 전장에서 플레이어가 하는 주요 역할은 무엇인가요?",
+    "a": "몬스터 처치 및 채집으로 사기를 쌓고 S급 필러 봉인 해제를 지원",
+    "opts": "사기 누적 시 메인 전장 버프, S급 필러 막타 시 지휘관 스킬 제공"
+  },
+  {
+    "id": "q51",
+    "cat": "AFV 폭동",
+    "type": "기출",
+    "q": "AFV 폭동의 승리 조건은 무엇인가요?",
+    "a": "적군 크리스탈 파괴 또는 3,000점 선점",
+    "opts": "메인 전장 적 크리스탈 파괴 시 즉시 승리, 시간 종료 시 점수 비교"
+  },
+  {
+    "id": "q52",
+    "cat": "AFV 폭동",
+    "type": "기출",
+    "q": "AFV 폭동에서 탑승한 AFV(전차)의 HP가 0이 되면 어떻게 되나요?",
+    "a": "차량이 파괴되며 탑승 중인 플레이어 전원이 사망",
+    "opts": "5인 탑승 전차 파괴 시 전원 부활 대기 상태 전환"
+  },
+  {
+    "id": "q53",
+    "cat": "AFV 폭동",
+    "type": "기출",
+    "q": "AFV 폭동에서 전차(AFV)는 최대 몇 명까지 탑승할 수 있나요?",
+    "a": "5명 (1번 운전석 + 2~5번 포수/보조석)",
+    "opts": "1~5번 좌석별로 고유 스킬(빙결, 방어력 감소, 회복 등) 사용"
+  },
+  {
+    "id": "q54",
+    "cat": "AFV 폭동",
+    "type": "기출",
+    "q": "AFV 폭동에서 전장 보스를 마지막 타격(막타)으로 처치하면 어떻게 되나요?",
+    "a": "보스가 미드 라인으로 진격해 적 방어 시설을 폭격",
+    "opts": "중립 보스 막타 진영 지원 효과"
+  },
+  {
+    "id": "q55",
+    "cat": "AFV 폭동",
+    "type": "기출",
+    "q": "AFV 폭동 서브 전장에서 사기 단계를 달성하면 메인 전장에 어떤 버프가 제공되나요?",
+    "a": "이동 속도 증가 및 받는 피해 감소 버프",
+    "opts": "서브 전장 사기 마일스톤 달성 시 메인 전장 전력 강화"
+  },
+  {
+    "id": "q56",
+    "cat": "신들의 절망",
+    "type": "기출",
+    "q": "신들의 절망에서 최종 승리 목표는 무엇인가요?",
+    "a": "중앙 보스 '발키리' 처치 또는 경기 종료 시 더 많은 길드 포인트 보유",
+    "opts": "보스 처치 및 비석·수정 점령을 통해 포인트 경쟁"
+  },
+  {
+    "id": "q57",
+    "cat": "신들의 절망",
+    "type": "기출",
+    "q": "신들의 절망에서 '카를 호각'을 사용하면 어떤 효과가 발동하나요?",
+    "a": "강력한 '펜리르'로 변신하여 1분간 전투 수행",
+    "opts": "다크 발키리 처치 시 카를 호각 드롭"
+  },
+  {
+    "id": "q58",
+    "cat": "신들의 절망",
+    "type": "기출",
+    "q": "신들의 절망에서 카를의 보좌가 오염되는 순서는 어떻게 되나요?",
+    "a": "단계별로 3개 → 2개 → 1개씩 순차 오염 (총 6개)",
+    "opts": "오염된 보좌 정화 및 활성화 시 '신력의 반사 면역' 획득"
+  },
+  {
+    "id": "q59",
+    "cat": "신들의 절망",
+    "type": "기출",
+    "q": "신들의 절망에서 '헤임달의 사자'가 사용할 수 있는 스킬은 무엇인가요?",
+    "a": "섬광 질주, 광역 소환, 신역의 방패",
+    "opts": "특수 역할 '헤임달의 사자' 전용 지휘/전투 스킬"
+  },
+  {
+    "id": "q60",
+    "cat": "신들의 절망",
+    "type": "기출",
+    "q": "신들의 절망에서 길드 전공 스킬을 1회 사용할 때 소모되는 전공 점수는?",
+    "a": "30점",
+    "opts": "급속 행군 등 길드 전공 스킬 발동 비용 30점"
+  },
+  {
+    "id": "q61",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "기출",
+    "q": "길드 리그에서 같은 티어 그룹에 속한 길드는 몇 개인가요?",
+    "a": "4개 길드 (조별 리그 방식)",
+    "opts": "매 라운드 종료 후 1위 승급, 최하위(4위) 강등"
+  },
+  {
+    "id": "q62",
+    "cat": "별빛의 전쟁",
+    "type": "기출",
+    "q": "별빛의 전쟁에서 서브 전장 플레이어가 획득할 수 있는 주요 자원은?",
+    "a": "개인 포인트 및 서브 전장 사기",
+    "opts": "채집물 수집 및 몬스터 처치로 사기 누적"
+  },
+  {
+    "id": "q63",
+    "cat": "분쟁의 땅",
+    "type": "기출",
+    "q": "분쟁의 땅에서 크리스탈 필러를 점령하기 전에 먼저 해야 하는 행동은?",
+    "a": "크리스탈 필러의 봉인 해제",
+    "opts": "봉인 해제 후 점령해야 3초마다 포인트 생성"
+  },
+  {
+    "id": "q64",
+    "cat": "AFV 폭동",
+    "type": "기출",
+    "q": "AFV 폭동에서 전차 탑승 시 1번 좌석의 역할은 무엇인가요?",
+    "a": "전차 조종(운전) 및 주포 공격",
+    "opts": "1번 운전석과 2~5번 화기/보조석으로 구성"
+  },
+  {
+    "id": "q65",
+    "cat": "신들의 절망",
+    "type": "기출",
+    "q": "신들의 절망에서 '신력의 반사 면역' 버프를 얻는 방법은 무엇인가요?",
+    "a": "오염된 카를의 보좌를 정화하여 활성화",
+    "opts": "보스 공략 시 반사 피해를 무효화하는 핵심 기믹"
+  },
+  {
+    "id": "m01",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "설명",
+    "q": "[길드 리그] 경기 일정 및 라운드 시간 안내",
+    "a": "매주 화요일, 목요일 19:55~20:20 진행",
+    "opts": "19:50 입장 준비 시작 / 19:55 본 경기 개시 / 20:20 경기 종료"
+  },
+  {
+    "id": "m02",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "설명",
+    "q": "[길드 리그] 전장 배치 및 인원 제한 규칙",
+    "a": "메인 전장 최대 40명, 서브 전장 최대 40명 (정예 길드원 전용)",
+    "opts": "길드 관리자가 사전에 지정한 정예 길드원만 전장 입장 가능"
+  },
+  {
+    "id": "m03",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "설명",
+    "q": "[길드 리그] 티어 승급 및 강등 기준",
+    "a": "각 티어 경기 종료 후 상위 1위 승급, 최하위 강등",
+    "opts": "신화·전설·영웅 등 티어별 순위에 따라 다음 라운드 티어 변동"
+  },
+  {
+    "id": "m04",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "설명",
+    "q": "[길드 리그] 개인 보상 및 길드 경매 오픈 조건",
+    "a": "개인 보상: 포인트 5점 또는 5분 체류 / 경매: 길드원 20명 5점 달성",
+    "opts": "개인 포인트는 개인 랭킹 표시용이며 승패를 직접 결정하지 않음"
+  },
+  {
+    "id": "m05",
+    "cat": "별빛의 전쟁",
+    "type": "설명",
+    "q": "[별빛의 전쟁] 전장 기본 규칙 및 승리 조건",
+    "a": "적군 기지(수정) 파괴 시 즉시 승리, 시간 종료 시 잔여 HP 높은 진영 승리",
+    "opts": "티르 컵 1경기 및 포인트전 제1 스테이지 전장"
+  },
+  {
+    "id": "m06",
+    "cat": "별빛의 전쟁",
+    "type": "설명",
+    "q": "[별빛의 전쟁] 메인 전장 몬스터 및 보스 기믹",
+    "a": "소형 몬스터는 10분 및 15분에 등장, MVP 보스 막타 진영에 합류 공격",
+    "opts": "하티 처치 시 얼음 스킬, 이프리트 처치 시 화염 스킬 획득"
+  },
+  {
+    "id": "m07",
+    "cat": "별빛의 전쟁",
+    "type": "설명",
+    "q": "[별빛의 전쟁] 서브 전장 사기 및 지휘관 스킬 연계",
+    "a": "서브 전장 채집물로 개인 포인트·사기 획득, 사기 도달 시 메인 전장 강화 버프",
+    "opts": "서브 전장에서 MVP 몬스터 처치 시 지휘관 스킬 획득"
+  },
+  {
+    "id": "m08",
+    "cat": "별빛의 전쟁",
+    "type": "설명",
+    "q": "[별빛의 전쟁] 방어탑과 수정 보호 메커니즘",
+    "a": "외곽 방어탑을 먼저 파괴해야 본진 수정(크리스탈)에 온전한 피해 적용",
+    "opts": "라인별 방어탑 공략 순서가 승패의 핵심"
+  },
+  {
+    "id": "m09",
+    "cat": "분쟁의 땅",
+    "type": "설명",
+    "q": "[분쟁의 땅] 전장 기본 목표 및 승리 조건",
+    "a": "크리스탈 필러 봉인 해제 후 점령하여 목표 포인트 선점 시 승리",
+    "opts": "적군 플레이어 1명 처치 시 1포인트 획득"
+  },
+  {
+    "id": "m10",
+    "cat": "분쟁의 땅",
+    "type": "설명",
+    "q": "[분쟁의 땅] 크리스탈 필러 등급 및 포인트 생성 주기",
+    "a": "S급·A급·B급 3등급 존재 (S급 최고 가치), 점령 시 3초마다 포인트 생성",
+    "opts": "봉인 해제 작업 완료 후 점령 상태 전환"
+  },
+  {
+    "id": "m11",
+    "cat": "분쟁의 땅",
+    "type": "설명",
+    "q": "[분쟁의 땅] 피에스타 템포 발동 효과",
+    "a": "경기 후반 피에스타 템포 시작 시 크리스탈 필러 포인트 생성량 2배 증가",
+    "opts": "막판 역전의 핵심 타임이므로 S급 필러 사수 필수"
+  },
+  {
+    "id": "m12",
+    "cat": "분쟁의 땅",
+    "type": "설명",
+    "q": "[분쟁의 땅] 서브 전장 사기 단계 및 S급 필러 지원",
+    "a": "사기 1000, 2000, 3000 도달 시 메인 전장 강화 버프 제공",
+    "opts": "서브 전장에서 막타로 S급 크리스탈 필러 봉인 해제 시 지휘관 스킬 제공"
+  },
+  {
+    "id": "m13",
+    "cat": "AFV 폭동",
+    "type": "설명",
+    "q": "[AFV 폭동] 전장 승리 조건 및 핵심 목표",
+    "a": "적 크리스탈 파괴(즉시 승리) 또는 3,000점 선점 시 승리",
+    "opts": "전차 호송 및 거점 점령을 통해 포인트 획득"
+  },
+  {
+    "id": "m14",
+    "cat": "AFV 폭동",
+    "type": "설명",
+    "q": "[AFV 폭동] AFV(전차) 탑승 및 파괴 페널티",
+    "a": "최대 5인 탑승 가능, 전차 HP가 0이 되면 탑승자 전원 즉시 사망",
+    "opts": "1번 운전석 + 2~5번 좌석별 빙결·방어력 감소·회복 스킬 보유"
+  },
+  {
+    "id": "m15",
+    "cat": "AFV 폭동",
+    "type": "설명",
+    "q": "[AFV 폭동] 전장 보스 막타 및 서브 전장 사기 효과",
+    "a": "보스 막타 시 미드 라인 직진 폭격, 서브 전장 사기 달성 시 이속·피해 감소 버프",
+    "opts": "메인 전장과 서브 전장의 유기적 지원이 중요"
+  },
+  {
+    "id": "m16",
+    "cat": "AFV 폭동",
+    "type": "설명",
+    "q": "[AFV 폭동] 전차 수리 및 재탑승 운영 팁",
+    "a": "전차 체력이 낮아지면 파괴 전 하차하거나 회복 스킬로 유지하여 전원 사망 방지",
+    "opts": "적 집중 포화 시 5인 동시 사망 리스크 관리 필수"
+  },
+  {
+    "id": "m17",
+    "cat": "신들의 절망",
+    "type": "설명",
+    "q": "[신들의 절망] 전장 목표 및 승리 조건",
+    "a": "중앙 보스 발키리 처치 및 비석·수정 점령으로 더 많은 길드 포인트 획득",
+    "opts": "티르 컵 3경기 최종 결전 전장"
+  },
+  {
+    "id": "m18",
+    "cat": "신들의 절망",
+    "type": "설명",
+    "q": "[신들의 절망] 카를 호각 및 펜리르 변신 시스템",
+    "a": "다크 발키리 처치 시 카를 호각 획득, 사용 시 1분간 펜리르로 변신",
+    "opts": "펜리르 변신 상태에서 강력한 광역 공격 및 전선 돌파 가능"
+  },
+  {
+    "id": "m19",
+    "cat": "신들의 절망",
+    "type": "설명",
+    "q": "[신들의 절망] 카를의 보좌 오염 및 활성화 기믹",
+    "a": "총 6개의 보좌가 3→2→1개 순으로 오염되며, 활성화 시 '신력의 반사 면역' 획득",
+    "opts": "보스 반사 데미지를 버티기 위한 필수 선행 공략"
+  },
+  {
+    "id": "m20",
+    "cat": "신들의 절망",
+    "type": "설명",
+    "q": "[신들의 절망] 헤임달의 사자 전용 스킬 안내",
+    "a": "섬광 질주, 광역 소환, 신역의 방패 스킬 사용 가능",
+    "opts": "아군 집결 및 보호막 전개를 담당하는 핵심 지휘 역할"
+  },
+  {
+    "id": "m21",
+    "cat": "신들의 절망",
+    "type": "설명",
+    "q": "[신들의 절망] 길드 전공 스킬 및 '급속 행군' 효과",
+    "a": "전공 스킬 1회당 길드 전공 30점 소모, '급속 행군'은 모든 길드원 이동 속도 증가",
+    "opts": "오브젝트 합류 및 교전 선점을 위한 핵심 버프"
+  },
+  {
+    "id": "m22",
+    "cat": "신들의 절망",
+    "type": "설명",
+    "q": "[신들의 절망] 등장 몬스터 목록 안내",
+    "a": "원소 영주, 지옥의 나이트메어, 파라오, 다크 발키리 등 등장 (포링 미등장)",
+    "opts": "중립 몬스터 처치를 통해 길드 전공 및 포인트 수급"
+  },
+  {
+    "id": "m23",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "설명",
+    "q": "[티르 컵] 포인트전과 토너먼트 진출 구조",
+    "a": "길드 단위 참가, 포인트전 성적 상위 길드가 토너먼트(32강) 진출",
+    "opts": "포인트전, 참가 신청, 토너먼트 총 3단계 진행"
+  },
+  {
+    "id": "m24",
+    "cat": "별빛의 전쟁",
+    "type": "설명",
+    "q": "[별빛의 전쟁] 지휘관 스킬 활용 가이드",
+    "a": "서브 전장 MVP 처치로 확보한 지휘관 스킬을 메인 전장 한타 타이밍에 사용",
+    "opts": "하티(얼음)·이프리트(화염) 스킬과 연계하여 교전 우위 확보"
+  },
+  {
+    "id": "m25",
+    "cat": "분쟁의 땅",
+    "type": "설명",
+    "q": "[분쟁의 땅] 메인·서브 전장 역할 분담 가이드",
+    "a": "메인 전장은 필러 점령·방어, 서브 전장은 사기(1000/2000/3000) 및 S급 필러 막타 집중",
+    "opts": "두 전장의 버프와 지휘관 스킬이 실시간으로 연동"
+  },
+  {
+    "id": "m26",
+    "cat": "신들의 절망",
+    "type": "설명",
+    "q": "[신들의 절망] 보좌 정화 및 펜리르 타이밍 운영",
+    "a": "오염된 카를의 보좌 6개를 신속히 정화해 반사 면역을 얻은 뒤 펜리르와 함께 총공세",
+    "opts": "전공 30점 급속 행군으로 보좌 이동 시간 단축"
+  },
+  {
+    "id": "r01",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "규정",
+    "q": "[대회 규정] 티르 컵 Global 참가 단위 및 자격",
+    "a": "개인이나 파티가 아닌 '길드' 단위로 참가",
+    "opts": "길드 리그 성적 및 신청 절차를 통해 본선 진출"
+  },
+  {
+    "id": "r02",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "규정",
+    "q": "[대회 규정] 티르 컵 Global 전체 대회 진행 단계",
+    "a": "총 3가지 경기 모드/단계 (포인트전 → 참가 신청 → 토너먼트)",
+    "opts": "예선 포인트전을 거쳐 본선 토너먼트 진행"
+  },
+  {
+    "id": "r03",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "규정",
+    "q": "[대회 규정] 토너먼트 대진 규모 및 첫 라운드",
+    "a": "32강부터 시작하여 16강 → 8강 → 준결승 → 결승 순으로 진행",
+    "opts": "토너먼트 첫 라운드는 32강"
+  },
+  {
+    "id": "r04",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "규정",
+    "q": "[대회 규정] 토너먼트 승패 판정 및 조기 종료 규정",
+    "a": "3전 2선승제(BO3)로 한쪽이 먼저 2승을 거두면 3경기를 치르지 않고 종료 가능",
+    "opts": "먼저 두 경기를 이기면 세 번째 경기는 진행되지 않음"
+  },
+  {
+    "id": "r05",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "규정",
+    "q": "[대회 규정] 경기 전장 순서 규정",
+    "a": "1경기 별빛의 전쟁 → 2경기 분쟁의 땅 → 3경기 신들의 절망",
+    "opts": "첫 번째 경기 전장은 항상 별빛의 전쟁"
+  },
+  {
+    "id": "r06",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "규정",
+    "q": "[대회 규정] 정예 길드원 로스터 및 입장 제한 규정",
+    "a": "메인·서브 전장 모두 정예 길드원만 입장 가능 (모든 길드원 입장 불가)",
+    "opts": "전장별 최대 40명까지 입장 허용"
+  },
+  {
+    "id": "r07",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "규정",
+    "q": "[대회 규정] 길드 리그 승급·강등 및 경기 요일",
+    "a": "매주 화요일·목요일 19:55~20:20 진행, 티어 1위 승급 / 최하위 강등",
+    "opts": "정기 시즌 라운드별 티어 변동 규칙"
+  },
+  {
+    "id": "r08",
+    "cat": "티르 컵 / 길드 리그",
+    "type": "규정",
+    "q": "[대회 규정] 개인 포인트 및 보상·경매 기준",
+    "a": "개인 포인트는 랭킹 표시용(승패 무관), 보상 5점/5분, 경매 길드원 20명 5점",
+    "opts": "공식 보상 및 길드 경매 오픈 규정"
+  }
+];
+
+var SYNONYMS = [
+  ["1위", "1등", "일위", "일등", "승급", "상위"],
+  ["최하위", "꼴찌", "꼴등", "강등", "하위"],
+  ["사기", "강화버프", "강화 버프", "마일스톤"],
+  ["섬광질주", "섬광 질주", "광역소환", "광역 소환", "신역의방패", "신역의 방패", "헤임달"],
+  ["지휘관스킬", "지휘관 스킬", "mvp몬스터", "mvp 몬스터"],
+  ["크리스탈필러", "크리스탈 필러", "필러", "봉인해제", "봉인 해제"],
+  ["피에스타템포", "피에스타 템포", "2배", "두배"],
+  ["펜리르", "카를호각", "카를 호각", "1분", "변신"],
+  ["카를의보좌", "카를의 보좌", "카를보좌", "보좌", "6개", "신력의반사", "신력의 반사", "반사면역", "반사 면역"],
+  ["다크발키리", "다크 발키리", "호각"],
+  ["하티", "얼음", "빙결"],
+  ["이프리트", "화염", "불"],
+  ["급속행군", "급속 행군", "이동속도", "이동 속도", "이속"],
+  ["전공스킬", "전공 스킬", "길드전공", "길드 전공", "30점"],
+  ["정예길드원", "정예 길드원", "40명", "인원제한", "인원 제한"],
+  ["화요일", "목요일", "화목", "요일", "19:55", "20:20"],
+  ["32강", "첫라운드", "첫 라운드", "토너먼트"],
+  ["3전2선승", "3전 2선승", "두경기", "두 경기", "세번째", "세 번째", "3판"],
+  ["경매", "길드경매", "길드 경매", "20명"],
+  ["개인보상", "개인 보상", "5분체류", "5분 체류", "5점"],
+  ["개인포인트", "개인 포인트", "랭킹표시", "랭킹 표시"],
+  ["소형몬스터", "소형 몬스터", "10분", "15분"],
+  ["채집물", "채집"],
+  ["afv", "전차", "5명", "전원사망", "전원 사망", "3000점", "3,000점"],
+  ["포링", "등장하지않는", "등장하지 않는"]
+];
+
+var memoryStore = {};
+function safeGet(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch (e) {
+    return memoryStore[key] || null;
+  }
+}
+function safeSet(key, val) {
+  try {
+    window.localStorage.setItem(key, val);
+  } catch (e) {
+    memoryStore[key] = val;
+  }
+}
+
+var STORAGE_KEY = "rooc_tyr_cup_custom_v1";
+var allItems = [];
+var currentCat = "전체";
+var currentLogic = "AND";
+var isComposing1 = false;
+var isComposing2 = false;
+
+function loadItems() {
+  var merged = [];
+  var i;
+  for (i = 0; i < DEFAULT_DATA.length; i++) {
+    merged.push(DEFAULT_DATA[i]);
+  }
+  var savedRaw = safeGet(STORAGE_KEY);
+  if (savedRaw) {
+    try {
+      var customArr = JSON.parse(savedRaw);
+      if (customArr && customArr.length) {
+        for (i = 0; i < customArr.length; i++) {
+          merged.push(customArr[i]);
+        }
+      }
+    } catch (e) {}
+  }
+  allItems = merged;
+}
+
+function normalizeStr(s) {
+  if (!s) return "";
+  return String(s).toLowerCase().replace(/\s+/g, "");
+}
+
+function escapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function expandTerm(term) {
+  var norm = normalizeStr(term);
+  var variants = [norm];
+  var i, j, k, group, found;
+  for (i = 0; i < SYNONYMS.length; i++) {
+    group = SYNONYMS[i];
+    found = false;
+    for (j = 0; j < group.length; j++) {
+      if (normalizeStr(group[j]) === norm) {
+        found = true;
+        break;
+      }
+    }
+    if (found) {
+      for (k = 0; k < group.length; k++) {
+        var v = normalizeStr(group[k]);
+        if (variants.indexOf(v) === -1) {
+          variants.push(v);
+        }
+      }
+    }
+  }
+  return variants;
+}
+
+function matchSingleBox(haystackNorm, rawBoxValue) {
+  var trimmed = rawBoxValue.replace(/^\s+|\s+$/g, "");
+  if (!trimmed) return true;
+  var subWords = trimmed.split(/\s+/);
+  var i, j, variants, subMatched;
+  for (i = 0; i < subWords.length; i++) {
+    if (!subWords[i]) continue;
+    variants = expandTerm(subWords[i]);
+    subMatched = false;
+    for (j = 0; j < variants.length; j++) {
+      if (haystackNorm.indexOf(variants[j]) !== -1) {
+        subMatched = true;
+        break;
+      }
+    }
+    if (!subMatched) return false;
+  }
+  return true;
+}
+
+function matchesItem(item, kw1Raw, kw2Raw) {
+  var t1 = kw1Raw.replace(/^\s+|\s+$/g, "");
+  var t2 = kw2Raw.replace(/^\s+|\s+$/g, "");
+  if (!t1 && !t2) return true;
+  var haystack = normalizeStr(item.cat + " " + item.type + " " + item.q + " " + item.a + " " + (item.opts || ""));
+  if (t1 && !t2) {
+    return matchSingleBox(haystack, t1);
+  }
+  if (!t1 && t2) {
+    return matchSingleBox(haystack, t2);
+  }
+  var m1 = matchSingleBox(haystack, t1);
+  var m2 = matchSingleBox(haystack, t2);
+  if (currentLogic === "AND") {
+    return m1 && m2;
+  } else {
+    return m1 || m2;
+  }
+}
+
+function highlightText(text, kw1Raw, kw2Raw) {
+  if (!text) return "";
+  var safeHtml = String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+  var tokens = [];
+  var rawCombined = (kw1Raw + " " + kw2Raw).replace(/^\s+|\s+$/g, "");
+  if (!rawCombined) return safeHtml;
+  var parts = rawCombined.split(/\s+/);
+  var i;
+  for (i = 0; i < parts.length; i++) {
+    if (parts[i].length >= 1 && tokens.indexOf(parts[i]) === -1) {
+      tokens.push(parts[i]);
+    }
+  }
+  tokens.sort(function(a, b) { return b.length - a.length; });
+  for (i = 0; i < tokens.length; i++) {
+    var esc = escapeRegex(tokens[i]);
+    var re = new RegExp("(" + esc + ")", "gi");
+    safeHtml = safeHtml.replace(re, "<mark>$1</mark>");
+  }
+  return safeHtml;
+}
+
+function typeWeight(t) {
+  if (t === "기출") return 1;
+  if (t === "설명") return 2;
+  return 3;
+}
+
+function updateCategoryCounts() {
+  var counts = {
+    "전체": allItems.length,
+    "티르 컵 / 길드 리그": 0,
+    "별빛의 전쟁": 0,
+    "분쟁의 땅": 0,
+    "AFV 폭동": 0,
+    "신들의 절망": 0
+  };
+  var gichulTotal = 0;
+  var i, item;
+  for (i = 0; i < allItems.length; i++) {
+    item = allItems[i];
+    if (counts.hasOwnProperty(item.cat)) {
+      counts[item.cat]++;
+    }
+    if (item.type === "기출") gichulTotal++;
+  }
+  var totalBadge = document.getElementById("totalBadge");
+  if (totalBadge) {
+    totalBadge.innerHTML = "전체 " + allItems.length + "건 (기출 " + gichulTotal + "건)";
+  }
+  var btns = document.getElementById("categoryBox").getElementsByTagName("button");
+  for (i = 0; i < btns.length; i++) {
+    var c = btns[i].getAttribute("data-cat");
+    var cnt = counts[c] || 0;
+    btns[i].innerHTML = c + " (" + cnt + ")";
+    if (c === currentCat) {
+      btns[i].className = "cat-btn active";
+    } else {
+      btns[i].className = "cat-btn";
+    }
+  }
+}
+
+function renderList() {
+  var kw1 = document.getElementById("kw1").value;
+  var kw2 = document.getElementById("kw2").value;
+
+  document.getElementById("clr1").style.display = kw1 ? "block" : "none";
+  document.getElementById("clr2").style.display = kw2 ? "block" : "none";
+
+  var filtered = [];
+  var globalMatches = 0;
+  var i, item;
+  for (i = 0; i < allItems.length; i++) {
+    item = allItems[i];
+    if (matchesItem(item, kw1, kw2)) {
+      globalMatches++;
+      if (currentCat === "전체" || item.cat === currentCat) {
+        filtered.push(item);
+      }
+    }
+  }
+
+  filtered.sort(function(a, b) {
+    return typeWeight(a.type) - typeWeight(b.type);
+  });
+
+  document.getElementById("resultCount").innerHTML = "검색 결과: " + filtered.length + "건";
+
+  var globalHint = document.getElementById("globalHint");
+  if (filtered.length === 0 && currentCat !== "전체" && globalMatches > 0) {
+    document.getElementById("globalHintText").innerHTML =
+      "현재 선택한 <b>[" + currentCat + "]</b>에는 일치하는 항목이 없지만, 전체 카테고리에서 <b>" + globalMatches + "건</b>이 발견되었습니다.";
+    globalHint.style.display = "block";
+  } else {
+    globalHint.style.display = "none";
+  }
+
+  var container = document.getElementById("listContainer");
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-box">검색 조건과 일치하는 퀴즈가 없습니다.<br>단어를 줄이거나 OR 조건으로 변경해 보세요.</div>';
+    return;
+  }
+
+  var html = [];
+  for (i = 0; i < filtered.length; i++) {
+    item = filtered[i];
+    var cardCls = "card gichul";
+    var typeCls = "type-tag type-gichul";
+    if (item.type === "설명") {
+      cardCls = "card manual";
+      typeCls = "type-tag type-manual";
+    } else if (item.type === "규정") {
+      cardCls = "card rule";
+      typeCls = "type-tag type-rule";
+    }
+    var qHtml = highlightText(item.q, kw1, kw2);
+    var aHtml = highlightText(item.a, kw1, kw2);
+    var optsHtml = item.opts ? '<div class="opts-sub">' + highlightText(item.opts, kw1, kw2) + '</div>' : '';
+    var safeId = String(item.id).replace(/[^a-zA-Z0-9_-]/g, "");
+
+    html.push(
+      '<div class="' + cardCls + '">' +
+        '<div class="card-top">' +
+          '<div class="badges">' +
+            '<span class="cat-tag">' + item.cat + '</span>' +
+            '<span class="' + typeCls + '">' + item.type + '</span>' +
+          '</div>' +
+          '<button type="button" class="copy-btn" data-id="' + safeId + '" onclick="copyCard(this.getAttribute(\'data-id\'))">📋 카톡 복사</button>' +
+        '</div>' +
+        '<div class="q-text">' + qHtml + '</div>' +
+        '<div class="ans-box">' +
+          '<div class="ans-main">정답: ' + aHtml + '</div>' +
+          optsHtml +
+        '</div>' +
+      '</div>'
+    );
+  }
+  container.innerHTML = html.join("");
+}
+
+function selectCat(cat) {
+  currentCat = cat;
+  updateCategoryCounts();
+  renderList();
+}
+
+function setLogic(logic) {
+  currentLogic = logic;
+  document.getElementById("btnAnd").className = (logic === "AND") ? "logic-btn active" : "logic-btn";
+  document.getElementById("btnOr").className = (logic === "OR") ? "logic-btn active" : "logic-btn";
+  renderList();
+}
+
+function clearInput(num) {
+  var el = document.getElementById("kw" + num);
+  el.value = "";
+  el.focus();
+  renderList();
+}
+
+function resetAll() {
+  document.getElementById("kw1").value = "";
+  document.getElementById("kw2").value = "";
+  currentCat = "전체";
+  currentLogic = "AND";
+  document.getElementById("btnAnd").className = "logic-btn active";
+  document.getElementById("btnOr").className = "logic-btn";
+  updateCategoryCounts();
+  renderList();
+}
+
+function showToast(msg) {
+  var t = document.getElementById("toast");
+  t.innerHTML = msg;
+  t.style.display = "block";
+  setTimeout(function() {
+    t.style.display = "none";
+  }, 1800);
+}
+
+function copyTextFallback(text, successMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      showToast(successMsg);
+    }, function() {
+      legacyCopy(text, successMsg);
+    });
+  } else {
+    legacyCopy(text, successMsg);
+  }
+}
+
+function legacyCopy(text, successMsg) {
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    showToast(successMsg);
+  } catch (e) {
+    alert("복사 내용:\n" + text);
+  }
+  document.body.removeChild(ta);
+}
+
+function copyCard(id) {
+  var i, item = null;
+  for (i = 0; i < allItems.length; i++) {
+    if (allItems[i].id === id) {
+      item = allItems[i];
+      break;
+    }
+  }
+  if (!item) return;
+  var msg = "[" + item.cat + "] " + item.q + "\n👉 정답: " + item.a;
+  copyTextFallback(msg, "📋 카톡 공유용 정답이 복사되었습니다!");
+}
+
+function copyShareGuide() {
+  var guide =
+    "📘 [프론2 묘묘길드] 티르 컵 & 길드 리그 퀴즈 해답서\n" +
+    "• 웹 링크 접속 시 바로 검색 가능 (기출 65문항 포함 총 99건)\n" +
+    "• HTML 파일로 받은 경우:\n" +
+    "  - 갤럭시: 파일 터치 → 'HTML 뷰어' 또는 '크롬'으로 열기\n" +
+    "  - 아이폰: 파일 열기 → 공유 → '파일에 저장' 후 '파일' 앱에서 열어 우측 하단 Safari 아이콘 터치";
+  copyTextFallback(guide, "📤 길드원 카톡 안내 문구가 복사되었습니다!");
+}
+
+function toggleAddPanel() {
+  var p = document.getElementById("addPanel");
+  p.style.display = (p.style.display === "block") ? "none" : "block";
+}
+
+function addCustomItem() {
+  var cat = document.getElementById("newCat").value;
+  var type = document.getElementById("newType").value;
+  var q = document.getElementById("newQ").value.replace(/^\s+|\s+$/g, "");
+  var a = document.getElementById("newA").value.replace(/^\s+|\s+$/g, "");
+  var opts = document.getElementById("newOpts").value.replace(/^\s+|\s+$/g, "");
+  if (!q || !a) {
+    alert("질문과 정답을 모두 입력해 주세요.");
+    return;
+  }
+  var newItem = {
+    id: "custom_" + new Date().getTime(),
+    cat: cat,
+    type: type,
+    q: q,
+    a: a,
+    opts: opts
+  };
+  var savedRaw = safeGet(STORAGE_KEY);
+  var customArr = [];
+  if (savedRaw) {
+    try { customArr = JSON.parse(savedRaw) || []; } catch (e) {}
+  }
+  customArr.unshift(newItem);
+  safeSet(STORAGE_KEY, JSON.stringify(customArr));
+  document.getElementById("newQ").value = "";
+  document.getElementById("newA").value = "";
+  document.getElementById("newOpts").value = "";
+  loadItems();
+  updateCategoryCounts();
+  renderList();
+  showToast("✅ 새 퀴즈가 추가되었습니다!");
+}
+
+function exportJson() {
+  var dataStr = JSON.stringify(allItems, null, 2);
+  var blob = new Blob([dataStr], { type: "application/json" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "tyr_cup_quiz_backup.json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function triggerImport() {
+  document.getElementById("importFile").click();
+}
+
+function importJson(input) {
+  if (!input.files || !input.files[0]) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      var imported = JSON.parse(e.target.result);
+      if (imported && imported.length) {
+        safeSet(STORAGE_KEY, JSON.stringify(imported));
+        loadItems();
+        updateCategoryCounts();
+        renderList();
+        showToast("✅ 백업 데이터를 불러왔습니다!");
+      }
+    } catch (err) {
+      alert("올바른 JSON 백업 파일이 아닙니다.");
+    }
+  };
+  reader.readAsText(input.files[0]);
+}
+
+function bindEvents() {
+  var kw1 = document.getElementById("kw1");
+  var kw2 = document.getElementById("kw2");
+
+  kw1.addEventListener("compositionstart", function() { isComposing1 = true; });
+  kw1.addEventListener("compositionend", function() { isComposing1 = false; renderList(); });
+  kw1.addEventListener("input", function() { if (!isComposing1) renderList(); });
+
+  kw2.addEventListener("compositionstart", function() { isComposing2 = true; });
+  kw2.addEventListener("compositionend", function() { isComposing2 = false; renderList(); });
+  kw2.addEventListener("input", function() { if (!isComposing2) renderList(); });
+
+  var ua = navigator.userAgent || "";
+  if (ua.toLowerCase().indexOf("kakaotalk") !== -1) {
+    document.getElementById("kakaoTip").style.display = "block";
+  }
+}
+
+loadItems();
+updateCategoryCounts();
+bindEvents();
+renderList();
+</script>
+</body>
+</html>
